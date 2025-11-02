@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Éclat | Experiencia de Lujo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000000;
+      --fg: #ffffff;
+      --silver: #c0c0c0;
+      --smoke: #888888;
+      --max-width: 1200px;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --blur: 18px;
+      --transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Poppins", "Montserrat", "Helvetica Neue", Arial, sans-serif;
+      scroll-behavior: smooth;
+      min-height: 100%;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -3;
+      background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.08), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(192, 192, 192, 0.06), transparent 60%);
+      opacity: 0.9;
+      transform: translateZ(0);
+      pointer-events: none;
+    }
+
+    body::after {
+      filter: blur(60px);
+      opacity: 0.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(var(--blur));
+      background: linear-gradient(120deg, rgba(0, 0, 0, 0.8), rgba(32, 32, 32, 0.55));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 18px 4vw;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand::before {
+      content: "";
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(192, 192, 192, 0.35));
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: clamp(18px, 2vw, 32px);
+    }
+
+    nav a {
+      color: var(--silver);
+      text-decoration: none;
+      font-size: clamp(0.8rem, 1.3vw, 0.95rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      position: relative;
+      padding: 8px 0;
+      transition: var(--transition);
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(135deg, var(--fg), rgba(255, 255, 255, 0.25));
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    nav a:hover {
+      color: var(--fg);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    section {
+      position: relative;
+      padding: clamp(80px, 12vw, 160px) 5vw;
+    }
+
+    .section-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .hero {
+      display: grid;
+      gap: 48px;
+      align-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      line-height: 1.05;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-title span {
+      display: inline-block;
+      color: transparent;
+      background: linear-gradient(105deg, rgba(255, 255, 255, 0.96), rgba(192, 192, 192, 0.45));
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: shimmer 5s infinite alternate;
+    }
+
+    .hero-subtitle {
+      margin-top: 18px;
+      max-width: 480px;
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: clamp(0.85rem, 1.1vw, 1.1rem);
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 36px;
+      padding: 16px 36px;
+      font-size: 0.95rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(192, 192, 192, 0.5));
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .primary-btn::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9), transparent 60%);
+      transform: translateX(-60%) scale(0);
+      transition: transform 0.6s ease;
+    }
+
+    .primary-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 48px rgba(0, 0, 0, 0.55);
+    }
+
+    .primary-btn:hover::before {
+      transform: translateX(0) scale(1);
+    }
+
+    .hero-gallery {
+      position: relative;
+      display: grid;
+      gap: 22px;
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.68));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      padding: 28px;
+      min-height: 220px;
+      backdrop-filter: blur(var(--blur));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transform: translateY(24px);
+      transition: var(--transition);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -15%;
+      right: -10%;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 60%);
+      filter: blur(12px);
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .hero-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      line-height: 1.8;
+    }
+
+    .hero-card.active {
+      transform: translateY(0);
+      border-color: rgba(255, 255, 255, 0.26);
+      box-shadow: 0 40px 88px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-card.active::before {
+      opacity: 1;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      margin-bottom: 24px;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .section-copy {
+      max-width: 640px;
+      color: rgba(255, 255, 255, 0.62);
+      letter-spacing: 0.08em;
+      line-height: 1.9;
+      margin-bottom: 56px;
+    }
+
+    .feature-grid {
+      display: grid;
+      gap: clamp(20px, 3vw, 36px);
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .feature-card {
+      position: relative;
+      padding: 34px;
+      border-radius: 26px;
+      backdrop-filter: blur(calc(var(--blur) * 0.75));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(15, 15, 15, 0.68));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      transform: translateY(40px);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .feature-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.14), transparent 60%);
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+
+    .feature-card h4 {
+      font-family: "Poppins", sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .feature-card p {
+      color: rgba(255, 255, 255, 0.56);
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      line-height: 1.8;
+    }
+
+    .feature-card.active {
+      opacity: 1;
+      transform: translateY(0);
+      box-shadow: 0 34px 65px rgba(0, 0, 0, 0.55);
+    }
+
+    .feature-card.active::after {
+      opacity: 1;
+    }
+
+    .craftsmanship {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 56px;
+      align-items: center;
+    }
+
+    .craft-panel {
+      border-radius: 28px;
+      padding: clamp(24px, 3vw, 38px);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(20, 20, 20, 0.75));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 22px rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .craft-panel .panel-ornament {
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent 60%);
+      opacity: 0.55;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+
+    .craft-stats {
+      display: grid;
+      gap: 32px;
+    }
+
+    .stat {
+      position: relative;
+      padding-left: 28px;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.12em;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--smoke);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      margin-top: 6px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      isolation: isolate;
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+      cursor: pointer;
+      background: linear-gradient(185deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.82));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gallery-item::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.2), transparent 70%);
+      mix-blend-mode: lighten;
+      opacity: 0.65;
+      transition: opacity 0.6s ease;
+    }
+
+    .gallery-item::after {
+      content: attr(data-label);
+      position: absolute;
+      bottom: 26px;
+      left: 26px;
+      font-family: "Playfair Display", serif;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 40px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .gallery-item:hover::before {
+      opacity: 0.9;
+    }
+
+    .testimonials {
+      display: grid;
+      gap: clamp(24px, 3vw, 36px);
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .testimonial-card {
+      padding: 32px;
+      border-radius: 24px;
+      backdrop-filter: blur(calc(var(--blur) * 0.6));
+      background: linear-gradient(170deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.75));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      transform: translateY(28px);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .testimonial-card::before {
+      content: "“";
+      font-family: "Playfair Display", serif;
+      font-size: 3rem;
+      color: rgba(255, 255, 255, 0.16);
+      position: absolute;
+      top: 18px;
+      left: 28px;
+    }
+
+    .testimonial-card p {
+      font-size: 0.92rem;
+      line-height: 1.9;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .testimonial-card span {
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .testimonial-card.active {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .cta {
+      text-align: center;
+      padding-bottom: clamp(120px, 18vw, 220px);
+    }
+
+    .cta h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    .cta p {
+      max-width: 540px;
+      margin: 0 auto 42px auto;
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 0.08em;
+      line-height: 1.8;
+    }
+
+    .cta .primary-btn {
+      margin: 0;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 28px 5vw;
+      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(calc(var(--blur) * 0.6));
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .floating-orb {
+      position: fixed;
+      width: 540px;
+      height: 540px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 65%);
+      filter: blur(60px);
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      z-index: -2;
+    }
+
+    @keyframes shimmer {
+      0% {
+        filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4));
+      }
+      100% {
+        filter: drop-shadow(0 0 14px rgba(192, 192, 192, 0.6));
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 14px;
+      }
+
+      nav a {
+        letter-spacing: 0.12em;
+      }
+
+      .brand {
+        letter-spacing: 0.18em;
+      }
+
+      section {
+        padding: clamp(68px, 12vw, 110px) 8vw;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-gallery {
+        gap: 18px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .craftsmanship {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-orb"></div>
+  <header>
+    <div class="nav">
+      <div class="brand">Éclat</div>
+      <nav>
+        <ul>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#detalle">Detalle</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-inner hero-section">
+      <div class="hero">
+        <div>
+          <div class="section-label">Más allá de lo excepcional</div>
+          <h1 class="hero-title">Diseñamos el futuro del <span>Lujo Atemporal</span></h1>
+          <p class="hero-subtitle">Experiencias inmersivas, objetos icónicos y espacios que desafían la percepción. Elegancia sin esfuerzo, precisión obsesiva, innovación hecha arte.</p>
+          <button class="primary-btn" onclick="document.getElementById('experiencia').scrollIntoView({ behavior: 'smooth' });">
+            <span>Descubrir la firma</span>
+            <span>›</span>
+          </button>
+        </div>
+        <div class="hero-gallery">
+          <article class="hero-card">
+            <h3>Visión Escultórica</h3>
+            <p>Formas puras que abrazan la luz y evocan movimiento. Cada pieza es una declaración silenciosa de poder.</p>
+          </article>
+          <article class="hero-card">
+            <h3>Ingeniería Emocional</h3>
+            <p>Integración perfecta entre tecnología y sensibilidad humana. Sensaciones táctiles, acústica envolvente y precisión absoluta.</p>
+          </article>
+          <article class="hero-card">
+            <h3>Experiencia Privada</h3>
+            <p>Programas a medida, acceso anticipado, entregas personalizadas. Diseñamos rituales exclusivos para cada creador.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <div class="section-inner">
+        <div class="section-label">Experiencias sensoriales</div>
+        <div class="section-title">Sutileza que marca la diferencia</div>
+        <div class="section-copy">
+          Nuestra propuesta combina artesanía digital, materiales nobles y narrativas inmersivas que elevan cada interacción. Diseñamos interfaces con textura, espacios que respiran y objetos que se convierten en guardianes de memorias.
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h4>Escenarios inmersivos</h4>
+            <p>Contenido interactivo cinematográfico, ambientaciones acústicas y experiencias digitales que envuelven los sentidos.</p>
+          </article>
+          <article class="feature-card">
+            <h4>Materialidad consciente</h4>
+            <p>Metales nobles, fibras inteligentes y superficies esmaltadas se integran con precisión para crear armonías visuales.</p>
+          </article>
+          <article class="feature-card">
+            <h4>Personalización extrema</h4>
+            <p>Algoritmos creativos adaptan cada proyecto a la personalidad del cliente: desde la luz hasta la última textura.</p>
+          </article>
+          <article class="feature-card">
+            <h4>Presencia global</h4>
+            <p>Atendemos coleccionistas, visionarios y casas creativas en todo el mundo con un equipo selecto y multilingüe.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="detalle">
+      <div class="section-inner craftsmanship">
+        <div class="craft-panel">
+          <div class="panel-ornament"></div>
+          <div class="section-label">Detalles obsesivos</div>
+          <div class="section-title">Ingeniería de precisión artesanal</div>
+          <div class="section-copy">
+            Cada proyecto se trabaja como un objeto coleccionable. Modelado tridimensional, acabados metálicos satinados, iluminación dramática y microinteracciones estudiadas para despertar emociones.
+          </div>
+          <div class="craft-stats">
+            <div class="stat">
+              <strong>+4200</strong>
+              <span>Horas de diseño intencional</span>
+            </div>
+            <div class="stat">
+              <strong>12</strong>
+              <span>Laboratorios sensoriales</span>
+            </div>
+            <div class="stat">
+              <strong>∞</strong>
+              <span>Iteraciones por cliente</span>
+            </div>
+          </div>
+        </div>
+        <div class="craft-panel">
+          <div class="panel-ornament"></div>
+          <div class="section-label">Metodología de la casa</div>
+          <div class="section-copy">
+            Exploración conceptual, prototipado emocional, pruebas multi-sensoriales y un proceso de refinamiento asistido por inteligencia creativa. El resultado: experiencias que permanecen.
+          </div>
+          <div class="gallery">
+            <div class="gallery-item" data-label="Atmósferas"></div>
+            <div class="gallery-item" data-label="Líneas"></div>
+            <div class="gallery-item" data-label="Materias"></div>
+            <div class="gallery-item" data-label="Iluminación"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="section-inner">
+        <div class="section-label">Colección privada</div>
+        <div class="section-title">Narrativas icónicas</div>
+        <div class="testimonials">
+          <article class="testimonial-card">
+            <p>“Una experiencia que supera cualquier showroom físico. Sentí que cada detalle fue diseñado exclusivamente para mí.”</p>
+            <span>Luminous Estates</span>
+          </article>
+          <article class="testimonial-card">
+            <p>“No es solo diseño, es una sinfonía sensorial que impulsa el deseo de pertenecer a algo más grande.”</p>
+            <span>Nova Automotive Atelier</span>
+          </article>
+          <article class="testimonial-card">
+            <p>“Detrás de cada transición hay una narrativa profunda. Un lujo silencioso que deja huella.”</p>
+            <span>Maison Orphée</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="cta">
+      <div class="section-label">Solicitud exclusiva</div>
+      <h2>Reserva tu inmersión privada</h2>
+      <p>Agenda una sesión confidencial para experimentar nuestra metodología y explorar cómo podemos elevar tu visión al siguiente nivel.</p>
+      <button class="primary-btn" onclick="window.open('mailto:experience@eclat-luxury.com', '_blank')">
+        <span>Solicitar acceso</span>
+        <span>↗</span>
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    © 2024 Éclat. Maison independiente de experiencias de lujo.
+  </footer>
+
+  <script>
+    const observerOptions = {
+      threshold: 0.35,
+      rootMargin: "0px 0px -10% 0px"
+    };
+
+    const revealOnScroll = (entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          obs.unobserve(entry.target);
+        }
+      });
+    };
+
+    const obs = new IntersectionObserver(revealOnScroll, observerOptions);
+
+    document.querySelectorAll(".hero-card, .feature-card, .testimonial-card").forEach(el => obs.observe(el));
+
+    const floatingOrb = document.querySelector(".floating-orb");
+    let orbVisible = false;
+
+    const handlePointer = (evt) => {
+      const { clientX, clientY } = evt.touches ? evt.touches[0] : evt;
+      floatingOrb.style.transform = `translate(${clientX - 270}px, ${clientY - 270}px)`;
+      if (!orbVisible) {
+        floatingOrb.style.opacity = "0.35";
+        orbVisible = true;
+      }
+    };
+
+    const hideOrb = () => {
+      floatingOrb.style.opacity = "0";
+      orbVisible = false;
+    };
+
+    window.addEventListener("pointermove", handlePointer);
+    window.addEventListener("touchmove", handlePointer, { passive: true });
+    window.addEventListener("pointerleave", hideOrb);
+    window.addEventListener("touchend", hideOrb);
+
+    const heroCards = document.querySelectorAll(".hero-card");
+    let focusIndex = 0;
+
+    const cycleCards = () => {
+      heroCards.forEach((card, idx) => {
+        card.classList.toggle("active", idx === focusIndex);
+      });
+      focusIndex = (focusIndex + 1) % heroCards.length;
+    };
+
+    cycleCards();
+    setInterval(cycleCards, 4200);
+  </script>
+</body>
+</html>
